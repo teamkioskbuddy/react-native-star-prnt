@@ -294,6 +294,8 @@ public class RNStarPrntModule extends ReactContextBaseJavaModule {
         USBPortList = StarIOPort.searchPrinter("USB:", getReactApplicationContext());
       } catch (StarIOPortException e) {
         USBPortList = new ArrayList<PortInfo>();
+      } catch (SecurityException e) {
+        USBPortList = new ArrayList<PortInfo>();
       }
       for (PortInfo portInfo : USBPortList) {
         arrayDiscovery.add(portInfo);
